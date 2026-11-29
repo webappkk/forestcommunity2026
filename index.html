@@ -4757,6 +4757,9 @@
                 </select>
               </label>
               <label class="fld full"><span>รายละเอียด</span><textarea id="a_desc"></textarea></label>
+              <label class="fld full"><span>ลิงก์รูปภาพ (ไม่บังคับ)</span>
+                <textarea id="a_img" placeholder="วางลิงก์รูปภาพ 1 URL ต่อบรรทัด เช่น https://example.com/image.jpg"></textarea>
+              </label>
               <div class="fld full">
                 <span
                   style="font-family:var(--t3);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)">เลือกรูปภาพกิจกรรม
@@ -6319,7 +6322,7 @@
       delete STATE.editing[c];
       const map = {
         media: ['m', 'type', 'topic', 'title', 'desc', 'url', 'dur', 'credit', 'date'], works: ['w', 'title', 'topic', 'kind', 'owner', 'desc', 'img', 'year'],
-        events: ['e', 'title', 'date', 'time', 'time2', 'place', 'topic', 'desc', 'kind', 'cap'], activities: ['a', 'title', 'date', 'place', 'topic', 'desc'],
+        events: ['e', 'title', 'date', 'time', 'time2', 'place', 'topic', 'desc', 'kind', 'cap'], activities: ['a', 'title', 'date', 'place', 'topic', 'desc', 'img'],
         awards: ['r', 'title', 'year', 'from', 'to', 'level', 'topic', 'desc'],
         carbon: ['c', 'category', 'title', 'summary', 'image']
       };
@@ -6359,6 +6362,8 @@
         setVals('e', it, ['title', 'date', 'time', 'time2', 'place', 'topic', 'desc', 'kind', 'cap']);
       } else if (coll === 'activities') {
         setVals('a', it, ['title', 'date', 'place', 'topic', 'desc']);
+        const linkField = $('#a_img');
+        if (linkField) linkField.value = (it.imgs || []).filter(x => /^https?:\/\//i.test(x) || /^data:/i.test(x)).join('\n');
         const n = (it.imgs || []).length;
         $('#a_prog').textContent = 'กำลังแก้ไข: ' + (it.title || '') + (n ? ` (มี ${n} ภาพเดิม · เลือกไฟล์ใหม่เพื่อแทนที่)` : '');
       } else if (coll === 'awards') {
@@ -6541,10 +6546,11 @@
         const d = new Date(v.date + 'T00:00:00'); STATE.cal = { y: d.getFullYear(), m: d.getMonth(), sel: v.date };
       }
       if (coll === 'activities') {
-        const f = $('#a_file'), v = formVals('a', ['title', 'date', 'place', 'topic', 'desc']);
+        const f = $('#a_file'), v = formVals('a', ['title', 'date', 'place', 'topic', 'desc', 'img']);
         if (!v.title) return toast('กรอกชื่อกิจกรรม', true);
         const prev = editId ? DATA.activities.find(x => x.id === editId) : null;
-        let imgs = prev && Array.isArray(prev.imgs) ? [...prev.imgs] : [];
+        const linkImgs = String(v.img || '').split(/[\r\n,]+/).map(x => x.trim()).filter(Boolean);
+        let imgs = linkImgs.length ? linkImgs : (prev && Array.isArray(prev.imgs) ? [...prev.imgs] : []);
         if (f.files.length) {
           imgs = [];
           for (const file of [...f.files]) {
