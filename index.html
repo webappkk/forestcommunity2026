@@ -2097,6 +2097,141 @@
       line-height: 1.45
     }
 
+    .activity-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(14px, 1.5vw, 22px);
+      margin-top: 28px
+    }
+
+    @media (max-width: 1050px) {
+      .activity-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    }
+
+    @media (max-width: 650px) {
+      .activity-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+    }
+
+    @media (max-width: 420px) {
+      .activity-gallery-grid { grid-template-columns: 1fr }
+    }
+
+    .activity-gallery-pages {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px
+    }
+
+    .activity-gallery-card {
+      height: 100%;
+      margin: 0;
+      padding: 14px 14px 16px;
+      border-radius: 5px;
+      background: linear-gradient(145deg, #fff 0%, #fbfaf5 100%)
+    }
+
+    .activity-gallery-card .pcard__img {
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(15, 29, 22, .1);
+      box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55)
+    }
+
+    .activity-gallery-card .pcard__cap {
+      display: grid;
+      gap: 7px;
+      margin-top: 13px
+    }
+
+    .activity-gallery-card .pcard__cap b {
+      display: -webkit-box;
+      overflow: hidden;
+      min-height: 2.7em;
+      color: var(--ink);
+      font-size: clamp(14px, 1.1vw, 17px);
+      line-height: 1.35;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2
+    }
+
+    .activity-gallery-card .pcard__cap span {
+      justify-self: start;
+      padding: 4px 9px;
+      border: 1px solid rgba(47, 92, 63, .18);
+      border-radius: 999px;
+      background: rgba(47, 92, 63, .08);
+      color: var(--moss);
+      font-size: 11px
+    }
+
+    .activity-gallery-card p {
+      display: -webkit-box;
+      overflow: hidden;
+      min-height: 2.8em;
+      margin-top: 8px;
+      color: var(--ink-2);
+      font-size: 12px;
+      line-height: 1.4;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2
+    }
+
+    .topic-media {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line)
+    }
+
+    .topic-media__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px
+    }
+
+    .topic-media__card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.65)
+    }
+
+    .topic-media__card img,
+    .topic-media__card video,
+    .topic-media__card iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 0;
+      object-fit: cover;
+      background: #10251b
+    }
+
+    .topic-media__body { padding: 12px }
+    .topic-media__body p { margin: 6px 0 0; color: var(--ink-2); font-size: 13px }
+    .topic-media__body a { display: inline-flex; margin-top: 10px; color: var(--moss); font-weight: 700 }
+
+    .topic-media-editor { margin-top: 18px }
+    .topic-media-editor__rows { display: grid; gap: 10px; margin-top: 10px }
+    .topic-media-row {
+      display: grid;
+      grid-template-columns: 130px minmax(150px, 1fr) minmax(180px, 1.4fr) auto;
+      gap: 8px;
+      align-items: start;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px
+    }
+    .topic-media-row textarea { grid-column: 2 / 4; min-height: 60px }
+    .topic-media-row .btn { grid-column: 4; grid-row: 1 / span 2 }
+    @media (max-width: 650px) {
+      .topic-media-row { grid-template-columns: 1fr }
+      .topic-media-row textarea,
+      .topic-media-row .btn { grid-column: auto; grid-row: auto }
+    }
+
     /* ---------- VIDEO ---------- */
     .video-stage {
       display: grid;
@@ -4420,6 +4555,7 @@
         <img id="planImgSrc" alt="ผังการจัดแสดงฉบับรูปภาพที่ผู้จัดอัปโหลด">
         <figcaption>ผังฉบับรูปภาพที่อัปโหลดจากแผงจัดการสื่อ · แสดงแทนผังแบบคลิกพื้นที่เมื่อมีไฟล์</figcaption>
       </figure>
+      <div id="planMedia"></div>
       <div class="plannote reveal">
         <div><b>สัญลักษณ์บนผัง</b>
           <p>ไอคอนหยดน้ำ = จุดบริการน้ำดื่ม · ไอคอนลำโพง = เครื่องเสียง · เส้นสีฟ้าอ่อน = พื้นที่สำหรับประชาชนทั่วไป</p>
@@ -4442,8 +4578,8 @@
       <p class="s-lead reveal" style="max-width:50ch">ร่วมกิจกรรมแจกเมล็ดพันธุ์ไม้ฟรี
         28 พฤศจิกายน – 10 ธันวาคม 2569 ตั้งแต่เวลา 08.30–16.30 น. ณ บูธสำนักจัดการทรัพยากรป่าไม้ที่ 7 (ขอนแก่น)
         รับเมล็ดตามจำนวนและชนิดที่เจ้าหน้าที่จัดเตรียม จนกว่ากิจกรรมจะสิ้นสุด</p>
-      <div class="cards-scatter reveal" id="actScatter"></div>
-      <div class="act-list reveal" id="actList" style="margin-top:28px"></div>
+      <div class="activity-gallery-grid" id="actScatter"></div>
+      <nav class="activity-gallery-pages" id="activityPages" aria-label="หน้าภาพกิจกรรม"></nav>
     </div>
   </section>
 
@@ -4849,6 +4985,12 @@
               <b>เรื่องเล่า 4 หัวข้อ</b>, เมนูทางขวามือแบบติด, และแบนเนอร์แต่ละหัวข้อให้อัตโนมัติ
             </div>
             <div id="topicsForm"></div>
+            <div class="topic-media-editor">
+              <h5>สื่อเพิ่มเติมสำหรับผังการจัดแสดง</h5>
+              <p class="note">เพิ่มรูปภาพ วีดีโอ หรือลิงก์ประกอบผังได้ไม่จำกัด โดยใช้ URL ที่เข้าถึงได้จากเว็บไซต์</p>
+              <div class="topic-media-editor__rows" data-media-editor="plan"></div>
+              <button class="btn btn--ghost btn--sm add-topic-media" type="button" data-media-owner="plan">+ เพิ่มสื่อให้ผัง</button>
+            </div>
             <div class="form" style="margin-top:16px">
               <label class="fld full"><span>ลิงก์ภาพผังงาน (ไม่บังคับ)</span><input id="p_map"
                   placeholder="เช่น https://… หรือ assets/plan-map.png หรืออัปโหลดไฟล์ด้านล่างเพื่อแสดงทับผังแบบคลิกพื้นที่"></label>
@@ -4908,7 +5050,7 @@
        ============================================================ */
     const CONFIG = {
       // URL ของ Google Apps Script Web App สำหรับเก็บข้อมูลกลางใน Google Sheets / Drive
-      BACKEND_URL: 'https://script.google.com/macros/s/AKfycbzyMEg9fE4jWEc77qX-yCO4TSoCCgn5pAeWtY_T6oMccEnjS-h_Sszr4GjnDlkzqLpR/exec',
+      BACKEND_URL: 'https://script.google.com/macros/s/AKfycbw6vMkakUsfGL27rF5uuDo8PK_ZZXqCF6QAiCRH_4OI1hHinRgnV4N7IQOn0JfGNIgk/exec',
       // โฟลเดอร์ภาพ relative สำหรับ static hosting — เผยแพร่โฟลเดอร์นี้คู่กับ index.html
       ASSET_BASE: 'assets/',
       // รหัสผ่านแผงจัดการฝั่งเบราว์เซอร์ (โหมดสาธิต) — ของจริงให้ตั้งใน code.gs
@@ -5428,9 +5570,13 @@
       if (typeof st.topics === 'string' && /^\s*\[/.test(st.topics)) {
         try { const arr = JSON.parse(st.topics); if (Array.isArray(arr) && arr.length) DATA.topics = arr; } catch (e) { }
       }
+      if (typeof st.planMediaItems === 'string' && /^\s*\[/.test(st.planMediaItems)) {
+        try { const arr = JSON.parse(st.planMediaItems); if (Array.isArray(arr)) DATA.planMediaItems = arr; } catch (e) { }
+      }
       if (typeof st.carbonStudies === 'string' && /^\s*\[/.test(st.carbonStudies)) {
         try { const arr = JSON.parse(st.carbonStudies); if (Array.isArray(arr)) DATA.carbonStudies = arr; } catch (e) { }
       }
+      if (!Array.isArray(DATA.planMediaItems)) DATA.planMediaItems = [];
       if (!Array.isArray(DATA.carbonStudies) || !DATA.carbonStudies.length) {
         DATA.carbonStudies = JSON.parse(JSON.stringify(CARBON_STUDY));
       }
@@ -5449,7 +5595,39 @@
         tp.detailImg = tp.detailImg || tp.img || '';
       });
       delete st.topics;
+      delete st.planMediaItems;
       delete st.carbonStudies;
+    }
+    function mediaEditorRows(owner, items) {
+      return (items || []).map(item => `
+        <div class="topic-media-row">
+          <select data-media-field="type" aria-label="ชนิดสื่อ">
+            <option value="image" ${item.type === 'image' ? 'selected' : ''}>รูปภาพ</option>
+            <option value="video" ${item.type === 'video' ? 'selected' : ''}>วีดีโอ</option>
+            <option value="link" ${item.type === 'link' ? 'selected' : ''}>ลิงก์ / อื่น ๆ</option>
+          </select>
+          <input data-media-field="title" value="${esc(item.title || '')}" placeholder="ชื่อสื่อ">
+          <input data-media-field="url" value="${esc(item.url || '')}" placeholder="วาง URL ของสื่อ">
+          <button class="btn btn--ghost btn--sm remove-topic-media" type="button" aria-label="ลบสื่อ">ลบ</button>
+          <textarea data-media-field="desc" placeholder="รายละเอียดเพิ่มเติม (ไม่บังคับ)">${esc(item.desc || '')}</textarea>
+        </div>`).join('');
+    }
+    function collectMediaEditor(owner) {
+        const host = $(`[data-media-editor="${owner}"]`);
+        const items = [];
+        if (!host) return { items, error: '' };
+        for (const row of host.querySelectorAll('.topic-media-row')) {
+          const value = field => row.querySelector(`[data-media-field="${field}"]`).value.trim();
+          const type = value('type');
+          const title = value('title');
+          const url = value('url');
+          const desc = value('desc');
+          if (!type && !title && !url && !desc) continue;
+          if (!url) return { items: [], error: 'กรุณาใส่ URL ให้สื่อทุกรายการ' };
+          if (!safeMediaLink(url)) return { items: [], error: 'URL สื่อต้องเป็น http(s) หรือพาธไฟล์ที่ถูกต้อง' };
+          items.push({ type: type || 'image', title: title || url, url, desc });
+        }
+        return { items, error: '' };
     }
     function renderTopicsForm() {
       const host = $('#topicsForm'); if (!host) return;
@@ -5467,8 +5645,15 @@
       <label class="fld full"><span>จุดเน้นของหัวข้อ (บรรทัดละ 1 ข้อ)</span><textarea id="tp_${t.id}_points" rows="4">${esc((t.points || []).join('\n'))}</textarea></label>
       <label class="fld full"><span>ตัวเลขเด่น (ค่า|คำกำกับ คั่นด้วย ;)</span><input id="tp_${t.id}_stats" value="${esc((t.stats || []).map(x => x.v + '|' + x.l).join(' ; '))}"></label>
     </div>
+    <div class="topic-media-editor">
+      <h5>สื่อเพิ่มเติมในหัวข้อนี้</h5>
+      <div class="topic-media-editor__rows" data-media-editor="${t.id}">${mediaEditorRows(t.id, t.mediaItems)}</div>
+      <button class="btn btn--ghost btn--sm add-topic-media" type="button" data-media-owner="${t.id}">+ เพิ่มรูปภาพ / วีดีโอ / ลิงก์</button>
+    </div>
     <div class="thumbrow"><img src="${asset(t.overviewImg || t.img)}" alt=""><small>ภาพส่วนภาพรวม</small><img src="${asset(t.detailImg || t.img)}" alt="" style="margin-left:14px"><small>ภาพส่วนรายละเอียด · แก้แยกกันได้ทั้งใส่ลิงก์และเลือกไฟล์</small></div>
   </div>`).join('');
+      const planRows = $('[data-media-editor="plan"]');
+      if (planRows) planRows.innerHTML = mediaEditorRows('plan', DATA.planMediaItems);
       const pm = $('#p_map'); if (pm) pm.value = (DATA.settings && DATA.settings.mapimg) || '';
       const clearMap = $('#p_map_clear'); if (clearMap) clearMap.checked = false;
     }
@@ -5628,6 +5813,42 @@
     </div>`).join('');
     }
 
+    function safeMediaLink(value) {
+      const url = String(value || '').trim();
+      if (/^(https?:\/\/|data:image\/|\/|\.\/|assets\/)/i.test(url)) return url;
+      if (url && !/^[a-z][a-z0-9+.-]*:/i.test(url) && !/[\s\\]/.test(url)) return url;
+      return '';
+    }
+    function topicMediaMarkup(items) {
+      const cards = (items || []).map(item => {
+        const url = safeMediaLink(item.url);
+        if (!url) return '';
+        const source = asset(url);
+        let player = '';
+        if (item.type === 'image') {
+          player = `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer"><img src="${esc(source)}" alt="${esc(item.title || 'สื่อประกอบ')}" loading="lazy"></a>`;
+        } else if (item.type === 'video') {
+          const youtubeId = (url.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/i) || [])[1];
+          const driveId = /drive\.google\.com/i.test(url) && (url.match(/[-\w]{25,}/) || [])[0];
+          if (youtubeId) {
+            player = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(youtubeId)}" title="${esc(item.title || 'วีดีโอ')}" loading="lazy" allowfullscreen></iframe>`;
+          } else if (driveId) {
+            player = `<iframe src="https://drive.google.com/file/d/${esc(driveId)}/preview" title="${esc(item.title || 'วีดีโอ')}" loading="lazy" allow="autoplay" allowfullscreen></iframe>`;
+          } else if (/\.(mp4|webm|ogv)(?:[?#].*)?$/i.test(url)) {
+            player = `<video src="${esc(source)}" controls preload="metadata"></video>`;
+          }
+        }
+        return `<article class="topic-media__card">
+          ${player}
+          <div class="topic-media__body">
+            <b>${esc(item.title || (item.type === 'video' ? 'วีดีโอ' : 'สื่อประกอบ'))}</b>
+            ${item.desc ? `<p>${esc(item.desc)}</p>` : ''}
+            ${item.type !== 'image' || !player ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">เปิดสื่อ ↗</a>` : ''}
+          </div>
+        </article>`;
+      }).filter(Boolean).join('');
+      return cards ? `<div class="topic-media__grid">${cards}</div>` : '';
+    }
     function renderTopics() {
       $('#rail').innerHTML = DATA.topics.map((t, i) => `
     <button class="rail__btn ${i === 0 ? 'is-on' : ''}" data-topic="${t.id}">
@@ -5635,7 +5856,9 @@
     </button>`).join('') + `
     <div class="rail__foot">มี QR นำชมและคำบรรยายเสียง<br>เลือกหัวข้อเพื่อดูรายละเอียดจัดแสดง</div>`;
 
-      $('#panels').innerHTML = DATA.topics.map(t => `
+      $('#panels').innerHTML = DATA.topics.map(t => {
+        const media = topicMediaMarkup(t.mediaItems);
+        return `
     <article class="panel reveal" id="panel-${t.id}" style="--accent:${TOPIC_COLOR[t.id]}">
       <div class="panel__top">
         <div class="panel__img"><img src="${asset(t.detailImg || t.img)}" alt="โปสเตอร์หัวข้อ ${t.no} ${esc(t.title)}" loading="lazy"></div>
@@ -5655,6 +5878,7 @@
         ${t.stats.map(s => `<div class="pcell"><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('')}
       <div class="pcell"><b>${OFFICIAL_CASES.filter(item => item.topic === t.id).length}</b><span>ข้อมูลจากแหล่งกรมป่าไม้</span></div>
       </div>
+      ${media ? `<section class="topic-media"><h4>สื่อเพิ่มเติมในหัวข้อ</h4>${media}</section>` : ''}
       ${t.id === 't4' ? `
       <section class="carbon-credit" id="carbon-credit" aria-labelledby="carbonCreditTitle">
         <p class="carbon-credit__eyebrow">ดูแลป่า · วัดคาร์บอน · สร้างคุณค่า</p>
@@ -5691,7 +5915,8 @@
           <p class="carbon-gallery__note">ตัวเลข ราคา และสัดส่วนในภาพเป็นข้อมูลตามเอกสารต้นฉบับและบริบทของแต่ละโครงการ อาจเปลี่ยนตามช่วงเวลา พื้นที่ และมาตรฐาน ควรตรวจสอบกับหน่วยงานที่เกี่ยวข้องก่อนนำไปอ้างอิงหรือตัดสินใจ</p>
         </div>
       </section>` : ''}
-    </article>`).join('');
+    </article>`;
+      }).join('');
     }
   </script>
 
@@ -5987,6 +6212,13 @@
         }
       }
       if (svg && !uploaded) svg.style.display = '';
+      const planMedia = $('#planMedia');
+      if (planMedia) {
+        const cards = topicMediaMarkup(DATA.planMediaItems);
+        planMedia.innerHTML = cards
+          ? `<section class="topic-media"><h3>สื่อเพิ่มเติมเกี่ยวกับผัง</h3>${cards}</section>`
+          : '';
+      }
       $('#zoneLegend').innerHTML = Object.entries(ZONES).map(([k, z]) =>
         `<button data-zone="${k}" class="${k === STATE.zone ? 'is-on' : ''}"><i style="background:${z.hex}"></i>${esc(z.name)}</button>`).join('');
       renderZone();
@@ -5996,25 +6228,39 @@
        RENDER · ACTIVITIES · AWARDS · PRESS
        ============================================================ */
     function renderActivities() {
-      if (!$('#actScatter') || !$('#actList')) return;
+      if (!$('#actScatter') || !$('#activityPages')) return;
       const flat = [];
-      DATA.activities.forEach(a => (a.imgs || [a.img]).filter(Boolean).forEach((im, i) =>
-        flat.push({ img: im, a, first: i === 0 })));
-      const rots = [-2.4, 1.8, -1.2, 2.6, -3.1, 1.1, -1.9, 2.2];
-      $('#actScatter').innerHTML = flat.slice(0, 8).map((x, i) => `
-    <figure class="pcard reveal" style="--rot:${rots[i % rots.length]}deg;--d:${i * 55}ms;margin:0" data-act="${esc(x.a.id)}">
-      <div class="pcard__img"><img src="${asset(x.img)}" alt="${esc(x.a.title)}" loading="lazy"></div>
-      <figcaption class="pcard__cap"><b>${esc(x.a.title)}</b><span>${thDate(x.a.date)}</span></figcaption>
-      <p>${esc(x.a.place)} · ${x.a.topic === 'all' ? 'ทั่วไป' : 'หัวข้อ ' + (DATA.topics.find(t => t.id === x.a.topic)?.no || '')}</p>
-    </figure>`).join('');
-
-      const byDate = [...DATA.activities].sort((a, b) => a.date < b.date ? -1 : 1);
-      $('#actList').innerHTML = byDate.map(a => `
-    <div class="act-row">
-      <b>${thDate(a.date)}</b>
-      <div><h4>${esc(a.title)}</h4><p>${esc(a.desc || '')}</p></div>
-      <span class="tag tag--${a.topic === 'all' ? '' : a.topic}" style="${a.topic === 'all' ? '' : ''}">${a.topic === 'all' ? 'ทั่วไป' : esc(TOPIC_NAME[a.topic])}</span>
-    </div>`).join('');
+      const dateValue = value => {
+        const match = String(value || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (match) return Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+        const parsed = Date.parse(value);
+        return Number.isNaN(parsed) ? 0 : parsed;
+      };
+      [...DATA.activities].sort((a, b) => dateValue(b.date) - dateValue(a.date))
+        .forEach(a => (Array.isArray(a.imgs) ? a.imgs : [a.img]).filter(Boolean)
+          .forEach(img => flat.push({ img, activity: a })));
+      const pageSize = 10;
+      const pages = Math.ceil(flat.length / pageSize);
+      STATE.activityPage = Math.max(1, Math.min(Number(STATE.activityPage) || 1, pages || 1));
+      const start = (STATE.activityPage - 1) * pageSize;
+      const pageItems = flat.slice(start, start + pageSize);
+      $('#actScatter').innerHTML = pageItems.map(x => {
+        const topicInfo = DATA.topics.find(t => t.id === x.activity.topic);
+        const topic = x.activity.topic === 'all' ? 'ทั่วไป' : topicInfo ? `หัวข้อ ${topicInfo.no}` : '';
+        const details = [x.activity.place, topic].filter(Boolean).join(' · ');
+        return `
+    <figure class="pcard activity-gallery-card" style="--rot:0deg" data-album-image="${esc(x.img)}" data-title="${esc(x.activity.title)}"
+      data-sub="${esc(thDate(x.activity.date) + ' · ' + (x.activity.place || ''))}">
+      <div class="pcard__img"><img src="${asset(x.img)}" alt="${esc(x.activity.title)}" loading="lazy"></div>
+      <figcaption class="pcard__cap"><b>${esc(x.activity.title)}</b><span>${esc(thDate(x.activity.date))}</span></figcaption>
+      <p>${esc(details)}</p>
+    </figure>`;
+      }).join('') || '<div class="empty" style="grid-column:1/-1">ยังไม่มีภาพกิจกรรม</div>';
+      $('#activityPages').innerHTML = pages > 1
+        ? `<button class="btn btn--ghost btn--sm" data-activity-page="${STATE.activityPage - 1}" ${STATE.activityPage === 1 ? 'disabled' : ''}>ก่อนหน้า</button>
+          <span class="chip">หน้า ${STATE.activityPage} / ${pages}</span>
+          <button class="btn btn--ghost btn--sm" data-activity-page="${STATE.activityPage + 1}" ${STATE.activityPage === pages ? 'disabled' : ''}>ถัดไป</button>`
+        : (flat.length ? `<span class="chip">หน้า 1 / 1</span>` : '');
     }
     const MEDAL = {
       'ทอง': ['#d9b45e', '#9c7a22'], 'เงิน': ['#c8ccce', '#8d9498'], 'ทองแดง': ['#cf8f60', '#9c5b31'], 'ชมเชย': ['#8fa89a', '#4e6d5b']
@@ -6224,8 +6470,18 @@
         const togglePublish = e.target.closest('[data-toggle-publish]');
         if (togglePublish) { setMediaPublished(togglePublish.dataset.togglePublish); return; }
         const sv = e.target.closest('[data-save]'); if (sv) { saveEntity(sv.dataset.save, false); return; }
+        const addMedia = e.target.closest('.add-topic-media');
+        if (addMedia) {
+          const owner = addMedia.dataset.mediaOwner;
+          const host = $(`[data-media-editor="${owner}"]`);
+          if (host) host.insertAdjacentHTML('beforeend', mediaEditorRows(owner, [{ type: 'image' }]));
+          return;
+        }
+        const removeMedia = e.target.closest('.remove-topic-media');
+        if (removeMedia) { removeMedia.closest('.topic-media-row').remove(); return; }
         if (e.target.closest('[data-reloadtopics]')) {
           DATA.topics = JSON.parse(JSON.stringify(DEMO.topics));
+          DATA.planMediaItems = [];
           if (DATA.settings) delete DATA.settings.mapimg; renderTopicsForm(); renderAll(); toast('โหลดค่าตั้งต้นของ 4 หัวข้อกลับมาแล้ว');
         }
         const cl = e.target.closest('[data-clear]'); if (cl) { clearForm(cl.dataset.clear); return; }
@@ -6240,7 +6496,21 @@
       $('#calNext').addEventListener('click', () => { STATE.cal.m++; if (STATE.cal.m > 11) { STATE.cal.m = 0; STATE.cal.y++; } renderCalendar(); });
       $('#calToday').addEventListener('click', () => { const d = new Date(); STATE.cal = { y: d.getFullYear(), m: d.getMonth(), sel: iso(d) }; renderCalendar(); });
       $('#btnTrailer').addEventListener('click', () => { STATE.video = 0; renderVideos(); setTimeout(() => STATE._playNow && STATE._playNow(), 320); });
-      document.addEventListener('click', e => { if (e.target.closest('#btnAlbum')) openAlbum(); });
+      document.addEventListener('click', e => {
+        if (e.target.closest('#btnAlbum')) openAlbum();
+        const pageButton = e.target.closest('[data-activity-page]');
+        if (pageButton && !pageButton.disabled) {
+          STATE.activityPage = Number(pageButton.dataset.activityPage);
+          renderActivities();
+        }
+        const image = e.target.closest('[data-album-image]');
+        if (image) openLightbox({
+          title: image.dataset.title,
+          img: image.dataset.albumImage,
+          body: image.dataset.sub,
+          tagline: 'ภาพกิจกรรม'
+        });
+      });
     }
 
     /* lightbox */
@@ -6522,6 +6792,7 @@
       let updatedTopics = null;
       let updatedCarbonStudies = null;
       let updatedMapimg = '';
+      let updatedPlanMediaItems = null;
       const editId = STATE.editing[coll] || '';
       const upsert = (arr, it, toEnd) => {
         const idx = editId ? arr.findIndex(x => x.id === editId) : -1;
@@ -6603,8 +6874,12 @@
       }
       if (coll === 'topics') {
         const val = (id, k) => { const el = $('#' + id + '_' + k); return el ? String(el.value).trim() : ''; };
+        const planMedia = collectMediaEditor('plan');
+        if (planMedia.error) return toast(planMedia.error, true);
         const next = [];
         for (const t of DATA.topics) {
+          const topicMedia = collectMediaEditor(t.id);
+          if (topicMedia.error) return toast(`หัวข้อ ${t.no}: ${topicMedia.error}`, true);
           const g = k => val('tp_' + t.id, k);
           const nt = Object.assign({}, t, {
             title: g('title') || t.title,
@@ -6615,7 +6890,8 @@
             stats: g('stats').split(';').map(x => { const [v, l] = x.split('|'); return { v: (v || '').trim(), l: (l || '').trim() }; })
               .filter(x => x.v),
             overviewImg: g('overviewImg') || t.overviewImg || t.img || '',
-            detailImg: g('detailImg') || t.detailImg || t.img || ''
+            detailImg: g('detailImg') || t.detailImg || t.img || '',
+            mediaItems: topicMedia.items
           });
           for (const [fileId, key] of [['overviewFile', 'overviewImg'], ['detailFile', 'detailImg']]) {
             const fe = $('#tp_' + t.id + '_' + fileId);
@@ -6644,9 +6920,12 @@
         }
         updatedTopics = next;
         updatedMapimg = mapimg;
+        updatedPlanMediaItems = planMedia.items;
         $('#p_prog').textContent = mapimg ? 'ใช้ภาพผังที่อัปโหลดทับผังแบบคลิกพื้นที่' : 'แสดงผังแบบคลิกพื้นที่ (SVG)';
         /* ส่ง both mapimg และ topics (encode เป็น JSON string) ไปเก็บในชีต Settings */
-        item = Object.assign({}, DATA.settings, { mapimg, topics: JSON.stringify(next) });
+        item = Object.assign({}, DATA.settings, {
+          mapimg, topics: JSON.stringify(next), planMediaItems: JSON.stringify(updatedPlanMediaItems)
+        });
         coll = 'settings';
       }
       if (!item) return;
@@ -6663,6 +6942,7 @@
         }
         DATA.topics = updatedTopics;
         DATA.settings = Object.assign({}, DATA.settings, { mapimg: updatedMapimg });
+        DATA.planMediaItems = updatedPlanMediaItems;
       }
       if (isCarbonUpdate) {
         if (!j || (!j.ok && !j.local)) {
@@ -6858,7 +7138,10 @@
           if (!confirm('ยืนยันนำเข้าข้อมูลตัวอย่างทั้งหมด (33 ปฏิทิน, 11 ผลงาน, 8 กิจกรรม, 6 รางวัล, 7 สื่อ) บันทึกลง Google Sheets ใช่หรือไม่?')) return;
           toast('กำลังนำเข้าข้อมูลตัวอย่างลง Google Sheets…');
           const payload = {
-            settings: Object.assign({}, DATA.settings, { topics: JSON.stringify(DATA.topics) }),
+            settings: Object.assign({}, DATA.settings, {
+              topics: JSON.stringify(DATA.topics),
+              planMediaItems: JSON.stringify(DATA.planMediaItems || [])
+            }),
             videos: DEMO.videos,
             works: DEMO.works,
             events: DEMO.events,
